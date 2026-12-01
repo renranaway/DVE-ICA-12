@@ -1,0 +1,84 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Model Viewer</title>
+    <meta charset="utf-8">
+    <meta name="description" content="Model Viewer">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="./styles.css" rel="stylesheet"/>
+  </head>
+
+  <body>
+
+    <!-- 3D Model -->
+    <model-viewer
+      id="gear"
+      src="DVE 12.glb"
+      ar
+      ar-modes="scene-viewer webxr quick-look"
+      camera-controls
+      tone-mapping="neutral"
+      poster="poster.png"
+      shadow-intensity="1"
+      auto-rotate>
+
+      <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+      </div>
+
+      <button slot="ar-button" id="ar-button">
+        View in your space
+      </button>
+
+      <div id="ar-prompt">
+        <img src="ar_hand_prompt.png">
+      </div>
+
+    </model-viewer>
+
+    <!-- Animation Controls -->
+    <div class="controls" style="position: absolute; bottom: 20px; left: 200px;">
+
+      <div>Animation:</div>
+
+      <button id="default1Btn" onclick="Btn01()">
+        Play Animation 01
+      </button>
+
+      <button id="default2Btn" onclick="Btn02()">
+        Play Animation 02
+      </button>
+
+      <button id="pauseBtn" onclick="pauseAnimation()">
+        Pause Animation
+      </button>
+
+    </div>
+
+    <!-- Animation Functions -->
+    <script>
+      function Btn01() {
+        document.getElementById('gear').pause();
+        document.getElementById('gear').animationName = "Box.springUP";
+        document.getElementById('gear').play();
+      }
+
+      function Btn02() {
+        document.getElementById('gear').pause();
+        document.getElementById('gear').animationName = "Top_Move_Side";
+        document.getElementById('gear').play();
+      }
+
+      function pauseAnimation() {
+        document.getElementById('gear').pause();
+      }
+    </script>
+
+    <!-- Load Model Viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+
+    <script src="script.js"></script>
+
+  </body>
+</html>
